@@ -14,6 +14,11 @@ public class Constantes {
     public static final String ROLE_COMMERCIAL = "COMMERCIAL";
     public static final String ROLE_MAGASINIER = "MAGASINIER";
     public static final String ROLE_COMPTABLE  = "COMPTABLE";
+    public static final String CMD_BROUILLON           = "BROUILLON";
+    public static final String CMD_VALIDEE             = "VALIDEE";
+    public static final String CMD_PARTIELLEMENT_LIVREE = "PARTIELLEMENT_LIVREE";
+    public static final String CMD_LIVREE              = "LIVREE";
+    public static final String CMD_ANNULEE             = "ANNULEE";
 
     private Constantes() { }
 }
