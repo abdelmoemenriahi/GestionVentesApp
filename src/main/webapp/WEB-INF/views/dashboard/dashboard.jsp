@@ -13,7 +13,7 @@
 </head>
 <body>
     <h1>Tableau de bord</h1>
-    <p>Bienvenue ${sessionScope.user}</p>
+   <p>Bienvenue ${sessionScope.user.prenom} ${sessionScope.user.nom} (${sessionScope.user.role})</p>
     <a href="${pageContext.request.contextPath}/logout">Déconnexion</a>
 </body>
 </html>
