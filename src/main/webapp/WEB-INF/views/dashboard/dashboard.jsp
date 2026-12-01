@@ -4,16 +4,12 @@
     Author     : Moemen
 --%>
 
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page contentType="text/html" pageEncoding="UTF-8" %>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Tableau de bord</title>
-</head>
-<body>
-    <h1>Tableau de bord</h1>
-   <p>Bienvenue ${sessionScope.user.prenom} ${sessionScope.user.nom} (${sessionScope.user.role})</p>
-    <a href="${pageContext.request.contextPath}/logout">Déconnexion</a>
-</body>
-</html>
+<c:set var="titrePage" value="Tableau de bord"/>
+<%@ include file="/WEB-INF/includes/header.jsp" %>
+
+<h1>Tableau de bord</h1>
+<p>Bienvenue <c:out value="${user.prenom} ${user.nom}"/>.</p>
+
+<%@ include file="/WEB-INF/includes/footer.jsp" %>

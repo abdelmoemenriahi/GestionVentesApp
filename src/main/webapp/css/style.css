@@ -1,0 +1,16 @@
+
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+nav { background: #1f3a5f; padding: 10px 20px; display: flex; gap: 16px; align-items: center; }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav .spacer { flex: 1; }
+nav .user { color: #cfd8e3; font-size: 0.9em; }
+main { padding: 20px; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #d0d7de; padding: 8px; text-align: left; }
+th { background: #e9eef4; }
+input, select { padding: 6px; margin: 4px 0; }
+button, .btn { padding: 6px 14px; background: #1f3a5f; color: #fff; border: 0; cursor: pointer; text-decoration: none; }
+.erreur { color: #b00020; }
+.succes { color: #1b7a3d; }
+.badge { padding: 2px 8px; border-radius: 10px; background: #dde5ee; font-size: 0.85em; }
