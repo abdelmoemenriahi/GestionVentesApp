@@ -1,0 +1,4 @@
+
+db.url=jdbc:sqlserver://localhost:1435;databaseName=ventes_db;encrypt=false;trustServerCertificate=true
+db.user=ventes_user
+db.password=CHANGE_ME
