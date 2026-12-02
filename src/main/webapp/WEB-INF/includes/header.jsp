@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <title><c:out value="${titrePage}"/> - GestionVentes</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css?v=2">
 </head>
 <body>
 <nav>
