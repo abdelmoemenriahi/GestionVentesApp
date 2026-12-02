@@ -20,7 +20,11 @@ public class Constantes {
     public static final String CMD_LIVREE              = "LIVREE";
     public static final String CMD_ANNULEE             = "ANNULEE";
     public static final String BL_EMIS   = "EMIS";
-        public static final String BL_ANNULE = "ANNULE";
+    public static final String BL_ANNULE = "ANNULE";
+    public static final String FAC_NON_REGLEE           = "NON_REGLEE";
+    public static final String FAC_PARTIELLEMENT_REGLEE = "PARTIELLEMENT_REGLEE";
+    public static final String FAC_REGLEE               = "REGLEE";
+    public static final String FAC_ANNULEE              = "ANNULEE";
 
     private Constantes() { }
 }
