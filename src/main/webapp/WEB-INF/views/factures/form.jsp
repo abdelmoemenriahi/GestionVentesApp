@@ -73,7 +73,7 @@
                                        name="qte_${l.idLigneBl}"
                                        min="0"
                                        max="${l.reste}"
-                                       value="<c:out value='${saisies[l.idLigneBl]}'/>"
+                                       value="${saisies[l.idLigneBl]}"
                                        placeholder="0"
                                        style="width:80px">
                             </td>
