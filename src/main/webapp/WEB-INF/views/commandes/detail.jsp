@@ -16,7 +16,8 @@
 <table>
     <tr>
         <th>Référence</th><th>Désignation</th><th>Qté</th><th>Prix unit. HT</th>
-        <th>TVA %</th><th>Montant HT</th><th>Montant TTC</th><th></th>
+        <th>TVA %</th><th>Montant HT</th><th>Montant TTC</th>
+        <th>Livré</th><th>Reste</th><th></th>
     </tr>
     <c:forEach var="l" items="${commande.lignes}">
         <tr>
@@ -27,6 +28,8 @@
             <td>${l.tauxTva}</td>
             <td>${l.montantHt}</td>
             <td>${l.montantTtc}</td>
+            <td>${l.quantiteLivree}</td>
+            <td>${l.resteALivrer}</td>
             <td>
                 <c:if test="${peutModifier and commande.statut == 'BROUILLON'}">
                     <form method="post" action="${pageContext.request.contextPath}/commandes" style="display:inline">
@@ -40,11 +43,11 @@
         </tr>
     </c:forEach>
     <c:if test="${empty commande.lignes}">
-        <tr><td colspan="8">Aucune ligne.</td></tr>
+        <tr><td colspan="10">Aucune ligne.</td></tr>
     </c:if>
-    <tr><th colspan="5">Total HT</th><th colspan="3">${commande.totalHt}</th></tr>
-    <tr><th colspan="5">Total TVA</th><th colspan="3">${commande.totalTva}</th></tr>
-    <tr><th colspan="5">Total TTC</th><th colspan="3">${commande.totalTtc}</th></tr>
+    <tr><th colspan="5">Total HT</th><th colspan="5">${commande.totalHt}</th></tr>
+    <tr><th colspan="5">Total TVA</th><th colspan="5">${commande.totalTva}</th></tr>
+    <tr><th colspan="5">Total TTC</th><th colspan="5">${commande.totalTtc}</th></tr>
 </table>
 <br>
 
@@ -77,6 +80,17 @@
         <input type="hidden" name="id" value="${commande.idCommande}">
         <button type="submit">Annuler la commande</button>
     </form>
+</c:if>
+
+<h3>Bons de livraison</h3>
+<c:forEach var="b" items="${livraisons}">
+    <a href="${pageContext.request.contextPath}/livraisons?action=detail&id=${b.idBl}"><c:out value="${b.numero}"/></a>
+    (${b.dateBl}) &nbsp;
+</c:forEach>
+<c:if test="${empty livraisons}">Aucun BL.</c:if>
+
+<c:if test="${(user.role == 'ADMIN' or user.role == 'MAGASINIER') and (commande.statut == 'VALIDEE' or commande.statut == 'PARTIELLEMENT_LIVREE')}">
+    <p><a class="btn" href="${pageContext.request.contextPath}/livraisons?action=new&idCommande=${commande.idCommande}">Établir un BL</a></p>
 </c:if>
 
 <p><a href="${pageContext.request.contextPath}/commandes">&larr; Retour à la liste</a></p>
