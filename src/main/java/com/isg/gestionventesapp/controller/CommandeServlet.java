@@ -26,7 +26,7 @@ import java.util.List;
 
 @WebServlet(name = "CommandeServlet", urlPatterns = {"/commandes"})
 public class CommandeServlet extends HttpServlet {
-
+    private final com.isg.gestionventesapp.dao.LivraisonDAO livraisonDao = new com.isg.gestionventesapp.dao.LivraisonDAO();
     private final CommandeDAO dao = new CommandeDAO();
     private final ClientDAO clientDao = new ClientDAO();
     private final ProduitDAO produitDao = new ProduitDAO();
@@ -196,6 +196,7 @@ public class CommandeServlet extends HttpServlet {
         }
         request.setAttribute("commande", c);
         request.setAttribute("erreur", erreur);
+        request.setAttribute("livraisons", livraisonDao.listerParCommande(id));
         request.getRequestDispatcher(VUE_DETAIL).forward(request, response);
     }
 

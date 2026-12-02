@@ -101,7 +101,10 @@ public class CommandeDAO {
             if (c == null) return null;
 
             String sql = "SELECT l.id_ligne, l.id_commande, l.id_produit, p.reference, p.designation, "
-                       + "l.quantite, l.prix_unitaire_ht, l.taux_tva "
+                       + "l.quantite, l.prix_unitaire_ht, l.taux_tva, "
+                       + "COALESCE((SELECT SUM(lb.quantite_livree) FROM LIGNE_BL lb "
+                       + "          JOIN BON_LIVRAISON b ON b.id_bl = lb.id_bl "
+                       + "          WHERE lb.id_ligne_commande = l.id_ligne AND b.statut = 'EMIS'), 0) AS quantite_livree "
                        + "FROM LIGNE_COMMANDE l JOIN PRODUIT p ON p.id_produit = l.id_produit "
                        + "WHERE l.id_commande = ? ORDER BY l.id_ligne";
             try (PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -117,6 +120,7 @@ public class CommandeDAO {
                         l.setQuantite(rs.getInt("quantite"));
                         l.setPrixUnitaireHt(rs.getBigDecimal("prix_unitaire_ht"));
                         l.setTauxTva(rs.getBigDecimal("taux_tva"));
+                        l.setQuantiteLivree(rs.getInt("quantite_livree"));
                         c.getLignes().add(l);
                     }
                 }

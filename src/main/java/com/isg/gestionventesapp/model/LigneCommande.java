@@ -48,4 +48,9 @@ public class LigneCommande implements Serializable {
     public BigDecimal getMontantTtc() {
         return getMontantHt().add(getMontantTva());
     }
+    private int quantiteLivree;
+
+    public int getQuantiteLivree() { return quantiteLivree; }
+    public void setQuantiteLivree(int quantiteLivree) { this.quantiteLivree = quantiteLivree; }
+    public int getResteALivrer() { return quantite - quantiteLivree; }
 }

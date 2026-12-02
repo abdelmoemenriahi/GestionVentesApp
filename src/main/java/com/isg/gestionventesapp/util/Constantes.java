@@ -19,6 +19,8 @@ public class Constantes {
     public static final String CMD_PARTIELLEMENT_LIVREE = "PARTIELLEMENT_LIVREE";
     public static final String CMD_LIVREE              = "LIVREE";
     public static final String CMD_ANNULEE             = "ANNULEE";
+    public static final String BL_EMIS   = "EMIS";
+        public static final String BL_ANNULE = "ANNULE";
 
     private Constantes() { }
 }
