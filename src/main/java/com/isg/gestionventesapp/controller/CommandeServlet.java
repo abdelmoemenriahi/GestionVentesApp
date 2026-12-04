@@ -30,6 +30,7 @@ public class CommandeServlet extends HttpServlet {
     private final CommandeDAO dao = new CommandeDAO();
     private final ClientDAO clientDao = new ClientDAO();
     private final ProduitDAO produitDao = new ProduitDAO();
+    private final com.isg.gestionventesapp.dao.FactureDAO factureDao = new com.isg.gestionventesapp.dao.FactureDAO();
 
     private static final String VUE_LISTE  = "/WEB-INF/views/commandes/liste.jsp";
     private static final String VUE_FORM   = "/WEB-INF/views/commandes/form.jsp";
@@ -197,6 +198,7 @@ public class CommandeServlet extends HttpServlet {
         request.setAttribute("commande", c);
         request.setAttribute("erreur", erreur);
         request.setAttribute("livraisons", livraisonDao.listerParCommande(id));
+        request.setAttribute("factures", factureDao.listerParCommande(id));
         request.getRequestDispatcher(VUE_DETAIL).forward(request, response);
     }
 

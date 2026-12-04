@@ -109,7 +109,15 @@
                 <strong class="card-number">${stats.facturesEnAttente}</strong>
                 <span class="card-link">Voir les factures →</span>
             </a>
-
+            
+            <a class="dashboard-card" href="${pageContext.request.contextPath}/factures">
+                <span class="card-label">Total facturé (TTC)</span>
+                <strong class="card-number money-number">
+                    <c:out value="${stats.totalFacture}"/> TND
+                </strong>
+                <span class="card-link">Voir les factures →</span>
+            </a>    
+                
             <a class="dashboard-card" href="${pageContext.request.contextPath}/reglements">
                 <span class="card-label">Total encaissé</span>
                 <strong class="card-number money-number">
@@ -117,6 +125,7 @@
                 </strong>
                 <span class="card-link">Voir les règlements →</span>
             </a>
+  
 
             <a class="dashboard-card" href="${pageContext.request.contextPath}/reglements">
                 <span class="card-label">Reste à encaisser</span>

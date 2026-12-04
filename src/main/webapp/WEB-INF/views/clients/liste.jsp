@@ -26,6 +26,7 @@
             <td><c:out value="${cl.identifiantFiscal}"/></td>
             <td><span class="badge">${cl.actif ? 'Actif' : 'Inactif'}</span></td>
             <td>
+                <a href="${pageContext.request.contextPath}/clients?action=historique&id=${cl.idClient}">Historique</a>
                 <a href="${pageContext.request.contextPath}/clients?action=edit&id=${cl.idClient}">Modifier</a>
                 <form method="post" action="${pageContext.request.contextPath}/clients" style="display:inline">
                     <input type="hidden" name="action" value="toggle">

@@ -48,6 +48,7 @@ public class FactureDAO {
         f.setClientNom(rs.getString("raison_sociale"));
         return f;
     }
+    
         // Searches invoices. Every criterion is optional:
     // numero (partial match), idClient (> 0), statut (exact match).
     public List<Facture> rechercher(String numero, int idClient, String statut)
@@ -85,6 +86,31 @@ public class FactureDAO {
                 ps.setObject(i + 1, params.get(i));
             }
 
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    liste.add(mapperEntete(rs));
+                }
+            }
+        }
+        return liste;
+    }
+    
+        // Invoices that contain at least one line coming from a delivery
+    // note of the given order.
+    public List<Facture> listerParCommande(int idCommande) throws SQLException {
+        List<Facture> liste = new ArrayList<>();
+
+        String sql = SELECT_ENTETE
+            + "WHERE f.id_facture IN ("
+            + "  SELECT lf.id_facture FROM LIGNE_FACTURE lf "
+            + "  JOIN LIGNE_BL lb ON lb.id_ligne_bl = lf.id_ligne_bl "
+            + "  JOIN BON_LIVRAISON b ON b.id_bl = lb.id_bl "
+            + "  WHERE b.id_commande = ?) "
+            + "ORDER BY f.id_facture DESC";
+
+        try (Connection cn = DBConnection.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+            ps.setInt(1, idCommande);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     liste.add(mapperEntete(rs));

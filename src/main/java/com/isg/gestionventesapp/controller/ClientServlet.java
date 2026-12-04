@@ -20,6 +20,9 @@ import java.util.List;
 public class ClientServlet extends HttpServlet {
 
     private final ClientDAO dao = new ClientDAO();
+    private final com.isg.gestionventesapp.dao.CommandeDAO commandeDao = new com.isg.gestionventesapp.dao.CommandeDAO();
+    private final com.isg.gestionventesapp.dao.FactureDAO factureDao = new com.isg.gestionventesapp.dao.FactureDAO();
+    private static final String VUE_HISTORIQUE = "/WEB-INF/views/clients/historique.jsp";
 
     private static final String VUE_LISTE = "/WEB-INF/views/clients/liste.jsp";
     private static final String VUE_FORM  = "/WEB-INF/views/clients/form.jsp";
@@ -43,8 +46,21 @@ public class ClientServlet extends HttpServlet {
                 }
                 request.setAttribute("client", c);
                 request.getRequestDispatcher(VUE_FORM).forward(request, response);
+            
+            }else if (action.equals("historique")) {
+                int id = Integer.parseInt(request.getParameter("id"));
+                Client c = dao.trouverParId(id);
+                if (c == null) {
+                    response.sendRedirect(request.getContextPath() + "/clients");
+                    return;
+                }
+                request.setAttribute("client", c);
+                request.setAttribute("commandes", commandeDao.rechercher(id, null, null));
+                request.setAttribute("factures", factureDao.rechercher(null, id, null));
+                request.getRequestDispatcher(VUE_HISTORIQUE).forward(request, response);
 
-            } else {   // list, with optional search
+            }
+            else {   // list, with optional search
                 String q = request.getParameter("q");
                 request.setAttribute("clients", dao.rechercher(q));
                 request.setAttribute("q", q);

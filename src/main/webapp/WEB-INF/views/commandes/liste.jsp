@@ -24,6 +24,17 @@
     </select>
     <button type="submit">Rechercher</button>
     <c:if test="${user.role == 'ADMIN' or user.role == 'COMMERCIAL'}">
+        <h3>Factures</h3>
+<c:forEach var="f" items="${factures}">
+    <c:choose>
+        <c:when test="${user.role == 'ADMIN' or user.role == 'COMPTABLE'}">
+            <a href="${pageContext.request.contextPath}/factures?action=detail&id=${f.idFacture}"><c:out value="${f.numero}"/></a>
+        </c:when>
+        <c:otherwise><c:out value="${f.numero}"/></c:otherwise>
+    </c:choose>
+    (${f.statut}) &nbsp;
+</c:forEach>
+<c:if test="${empty factures}">Aucune facture.</c:if>
         <a class="btn" href="${pageContext.request.contextPath}/commandes?action=new">+ Nouvelle commande</a>
     </c:if>
 </form>
