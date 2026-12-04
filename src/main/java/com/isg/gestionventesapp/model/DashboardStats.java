@@ -18,6 +18,7 @@ public class DashboardStats {
 
     private BigDecimal totalEncaisse = BigDecimal.ZERO;
     private BigDecimal resteAEncaisser = BigDecimal.ZERO;
+    private BigDecimal totalFacture = BigDecimal.ZERO;
 
     public int getClientsActifs() {
         return clientsActifs;
@@ -89,5 +90,12 @@ public class DashboardStats {
 
     public void setResteAEncaisser(BigDecimal resteAEncaisser) {
         this.resteAEncaisser = resteAEncaisser;
+    }
+    public BigDecimal getTotalFacture() {
+        return totalFacture;
+    }
+
+    public void setTotalFacture(BigDecimal totalFacture) {
+        this.totalFacture = totalFacture;
     }
 }

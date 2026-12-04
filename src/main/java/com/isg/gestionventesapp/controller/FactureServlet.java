@@ -68,7 +68,17 @@ public class FactureServlet extends HttpServlet {
                 request.getRequestDispatcher(VUE_DETAIL).forward(request, response);
 
             } else {
-                request.setAttribute("factures", dao.lister());
+                String numero = request.getParameter("numero");
+                int clientFiltre = parseIntOuZero(request.getParameter("client"));
+                String statutFiltre = request.getParameter("statut");
+
+                request.setAttribute("factures",
+                        dao.rechercher(numero, clientFiltre, statutFiltre));
+                request.setAttribute("clients", clientDao.lister());
+                request.setAttribute("numeroSaisi", numero);
+                request.setAttribute("clientFiltre", clientFiltre);
+                request.setAttribute("statutFiltre", statutFiltre);
+
                 request.getRequestDispatcher(VUE_LISTE).forward(request, response);
             }
 

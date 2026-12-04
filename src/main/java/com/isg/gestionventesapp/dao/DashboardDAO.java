@@ -63,8 +63,9 @@ public class DashboardDAO {
                 stats.setCommandesEnCours(
                     compter(cn,
                         "SELECT COUNT(*) FROM COMMANDE "
-                      + "WHERE statut IN ('BROUILLON', 'VALIDEE', "
-                      + "'PARTIELLEMENT_LIVREE')")
+                      + "WHERE statut IN ('" + CMD_BROUILLON + "', '"
+                      + CMD_VALIDEE + "', '"
+                      + CMD_PARTIELLEMENT_LIVREE + "')")
                 );
             }
 
@@ -73,7 +74,7 @@ public class DashboardDAO {
                 stats.setLivraisonsEmises(
                     compter(cn,
                         "SELECT COUNT(*) FROM BON_LIVRAISON "
-                      + "WHERE statut = 'EMIS'")
+                      + "WHERE statut = '" + BL_EMIS + "'")
                 );
             }
 
@@ -83,8 +84,14 @@ public class DashboardDAO {
                 stats.setFacturesEnAttente(
                     compter(cn,
                         "SELECT COUNT(*) FROM FACTURE "
-                      + "WHERE statut IN ('NON_REGLEE', "
-                      + "'PARTIELLEMENT_REGLEE')")
+                      + "WHERE statut IN ('" + FAC_NON_REGLEE + "', '"
+                      + FAC_PARTIELLEMENT_REGLEE + "')")
+                );
+
+                stats.setTotalFacture(
+                    montant(cn,
+                        "SELECT COALESCE(SUM(montant_ttc), 0) FROM FACTURE "
+                      + "WHERE statut <> '" + FAC_ANNULEE + "'")
                 );
 
                 stats.setTotalEncaisse(
@@ -92,7 +99,7 @@ public class DashboardDAO {
                         "SELECT COALESCE(SUM(r.montant), 0) "
                       + "FROM REGLEMENT r "
                       + "JOIN FACTURE f ON f.id_facture = r.id_facture "
-                      + "WHERE f.statut <> 'ANNULEE'")
+                      + "WHERE f.statut <> '" + FAC_ANNULEE + "'")
                 );
 
                 String sqlReste =
@@ -105,7 +112,7 @@ public class DashboardDAO {
                   + "    FROM REGLEMENT "
                   + "    GROUP BY id_facture"
                   + ") p ON p.id_facture = f.id_facture "
-                  + "WHERE f.statut <> 'ANNULEE'";
+                  + "WHERE f.statut <> '" + FAC_ANNULEE + "'";
 
                 stats.setResteAEncaisser(montant(cn, sqlReste));
             }

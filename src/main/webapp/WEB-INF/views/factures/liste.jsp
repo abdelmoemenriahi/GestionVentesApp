@@ -12,6 +12,33 @@
         + Nouvelle facture
     </a>
 </p>
+<form method="get" action="${pageContext.request.contextPath}/factures">
+
+    <input type="text" name="numero" placeholder="Numéro de facture"
+           value="<c:out value='${numeroSaisi}'/>">
+
+    <select name="client">
+        <option value="0">-- Tous les clients --</option>
+        <c:forEach var="cl" items="${clients}">
+            <option value="${cl.idClient}"
+                    ${clientFiltre == cl.idClient ? 'selected' : ''}>
+                <c:out value="${cl.raisonSociale}"/>
+            </option>
+        </c:forEach>
+    </select>
+
+    <select name="statut">
+        <option value="">-- Tous les statuts --</option>
+        <option value="NON_REGLEE" ${statutFiltre == 'NON_REGLEE' ? 'selected' : ''}>Non réglée</option>
+        <option value="PARTIELLEMENT_REGLEE" ${statutFiltre == 'PARTIELLEMENT_REGLEE' ? 'selected' : ''}>Partiellement réglée</option>
+        <option value="REGLEE" ${statutFiltre == 'REGLEE' ? 'selected' : ''}>Réglée</option>
+        <option value="ANNULEE" ${statutFiltre == 'ANNULEE' ? 'selected' : ''}>Annulée</option>
+    </select>
+
+    <button type="submit">Rechercher</button>
+    <a href="${pageContext.request.contextPath}/factures">Réinitialiser</a>
+</form>
+<br>
 
 <table>
     <tr>

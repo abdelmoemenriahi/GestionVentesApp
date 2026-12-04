@@ -48,7 +48,51 @@ public class FactureDAO {
         f.setClientNom(rs.getString("raison_sociale"));
         return f;
     }
+        // Searches invoices. Every criterion is optional:
+    // numero (partial match), idClient (> 0), statut (exact match).
+    public List<Facture> rechercher(String numero, int idClient, String statut)
+            throws SQLException {
 
+        List<Facture> liste = new ArrayList<>();
+        List<Object> params = new ArrayList<>();
+
+        // Only fixed text is concatenated here.
+        // User values always go through "?" placeholders.
+        StringBuilder sql = new StringBuilder(SELECT_ENTETE);
+        sql.append("WHERE 1 = 1 ");
+
+        if (numero != null && !numero.isBlank()) {
+            sql.append("AND f.numero LIKE ? ");
+            params.add("%" + numero.trim() + "%");
+        }
+
+        if (idClient > 0) {
+            sql.append("AND f.id_client = ? ");
+            params.add(idClient);
+        }
+
+        if (statut != null && !statut.isBlank()) {
+            sql.append("AND f.statut = ? ");
+            params.add(statut);
+        }
+
+        sql.append("ORDER BY f.id_facture DESC");
+
+        try (Connection cn = DBConnection.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql.toString())) {
+
+            for (int i = 0; i < params.size(); i++) {
+                ps.setObject(i + 1, params.get(i));
+            }
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    liste.add(mapperEntete(rs));
+                }
+            }
+        }
+        return liste;
+    }
     // Lists all invoices, newest first.
     public List<Facture> lister() throws SQLException {
         List<Facture> liste = new ArrayList<>();
