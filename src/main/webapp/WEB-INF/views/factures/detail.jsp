@@ -5,6 +5,9 @@
 <%@ include file="/WEB-INF/includes/header.jsp" %>
 
 <h1>Facture <c:out value="${facture.numero}"/></h1>
+<c:if test="${not empty erreur}">
+    <p class="erreur"><c:out value="${erreur}"/></p>
+</c:if>
 
 <p>
     Client : <strong><c:out value="${facture.clientNom}"/></strong>
@@ -66,7 +69,19 @@
         <td><strong>${facture.montantTtc}</strong></td>
     </tr>
 </table>
+<c:if test="${facture.statut eq 'NON_REGLEE'}">
+    <form method="post"
+          action="${pageContext.request.contextPath}/factures"
+          onsubmit="return confirm('Annuler cette facture ?');">
+        <input type="hidden" name="action" value="annuler">
+        <input type="hidden" name="id" value="${facture.idFacture}">
+        <button type="submit">Annuler la facture</button>
+    </form>
+</c:if>
 
+<c:if test="${facture.statut eq 'PARTIELLEMENT_REGLEE'}">
+    <p>Une facture avec des règlements ne peut pas être annulée.</p>
+</c:if>
 <p>
     <a href="${pageContext.request.contextPath}/factures">
         &larr; Retour aux factures

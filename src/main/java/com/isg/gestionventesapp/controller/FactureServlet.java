@@ -84,6 +84,10 @@ public class FactureServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
+        if ("annuler".equals(request.getParameter("action"))) {
+            annulerFacture(request, response);
+            return;
+        }
 
         try {
             int idClient = parseIntOuZero(request.getParameter("idClient"));
@@ -147,6 +151,42 @@ public class FactureServlet extends HttpServlet {
             response.sendRedirect(request.getContextPath() + "/factures");
         } catch (SQLException e) {
             throw new ServletException("Erreur d'accès à la base de données", e);
+        }
+    }
+        private void annulerFacture(HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+
+        int id = parseIntOuZero(request.getParameter("id"));
+
+        if (id <= 0) {
+            response.sendRedirect(request.getContextPath() + "/factures");
+            return;
+        }
+
+        try {
+            try {
+                dao.annuler(id);
+                response.sendRedirect(request.getContextPath()
+                        + "/factures?action=detail&id=" + id);
+
+            } catch (RegleMetierException e) {
+                Facture f = dao.trouverParId(id);
+
+                if (f == null) {
+                    response.sendRedirect(
+                            request.getContextPath() + "/factures");
+                    return;
+                }
+
+                request.setAttribute("facture", f);
+                request.setAttribute("erreur", e.getMessage());
+                request.getRequestDispatcher(VUE_DETAIL)
+                        .forward(request, response);
+            }
+        } catch (SQLException e) {
+            throw new ServletException(
+                    "Erreur d'accès à la base de données", e);
         }
     }
 

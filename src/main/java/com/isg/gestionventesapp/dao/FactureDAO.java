@@ -402,5 +402,73 @@ public class FactureDAO {
             return f;
         }
     }
+        // Cancels an invoice (status change only, nothing is deleted).
+    // Refused if the invoice is already cancelled or has payments.
+    public void annuler(int idFacture)
+            throws SQLException, RegleMetierException {
+
+        try (Connection cn = DBConnection.getConnection()) {
+
+            cn.setAutoCommit(false);
+
+            try {
+                // Same lock as ReglementDAO: a payment and a
+                // cancellation can never run at the same time.
+                String statut;
+
+                String sqlStatut =
+                    "SELECT statut FROM FACTURE "
+                  + "WITH (UPDLOCK, HOLDLOCK) WHERE id_facture = ?";
+
+                try (PreparedStatement ps = cn.prepareStatement(sqlStatut)) {
+                    ps.setInt(1, idFacture);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (!rs.next()) {
+                            throw new RegleMetierException(
+                                    "Facture introuvable.");
+                        }
+                        statut = rs.getString("statut");
+                    }
+                }
+
+                if (FAC_ANNULEE.equals(statut)) {
+                    throw new RegleMetierException(
+                            "Cette facture est déjà annulée.");
+                }
+
+                String sqlCompte =
+                    "SELECT COUNT(*) FROM REGLEMENT WHERE id_facture = ?";
+
+                try (PreparedStatement ps = cn.prepareStatement(sqlCompte)) {
+                    ps.setInt(1, idFacture);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+                        rs.next();
+                        if (rs.getInt(1) > 0) {
+                            throw new RegleMetierException(
+                                    "Impossible d'annuler : cette facture "
+                                  + "a déjà des règlements.");
+                        }
+                    }
+                }
+
+                String sqlUpdate =
+                    "UPDATE FACTURE SET statut = ? WHERE id_facture = ?";
+
+                try (PreparedStatement ps = cn.prepareStatement(sqlUpdate)) {
+                    ps.setString(1, FAC_ANNULEE);
+                    ps.setInt(2, idFacture);
+                    ps.executeUpdate();
+                }
+
+                cn.commit();
+
+            } catch (RegleMetierException | SQLException e) {
+                cn.rollback();
+                throw e;
+            }
+        }
+    }
 }
 

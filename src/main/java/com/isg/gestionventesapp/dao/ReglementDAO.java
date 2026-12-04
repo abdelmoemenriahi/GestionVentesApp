@@ -132,6 +132,17 @@ public class ReglementDAO {
             throw new RegleMetierException(
                     "Veuillez sélectionner un mode de paiement valide.");
         }
+        if (reglement.getReference() != null
+                && reglement.getReference().length() > 100) {
+            throw new RegleMetierException(
+                    "La référence ne peut pas dépasser 100 caractères.");
+        }
+
+        if (reglement.getObservation() != null
+                && reglement.getObservation().length() > 500) {
+            throw new RegleMetierException(
+                    "L'observation ne peut pas dépasser 500 caractères.");
+        }
 
         BigDecimal montant = reglement.getMontant()
                 .setScale(3, RoundingMode.HALF_UP);
