@@ -10,7 +10,7 @@ IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'ventes_user')
     CREATE LOGIN [ventes_user] WITH PASSWORD = N'CHANGE_ME', CHECK_POLICY = OFF;
 GO
 
-USE [ventes_db_test_test];
+USE [ventes_db];
 GO
 
 IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = N'ventes_user')
