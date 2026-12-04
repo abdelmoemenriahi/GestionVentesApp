@@ -27,7 +27,9 @@
         <a href="${pageContext.request.contextPath}/factures">Factures</a>
         <a href="${pageContext.request.contextPath}/reglements">Règlements</a>
     </c:if>
-
+    <c:if test="${user.role == 'ADMIN'}">
+        <a href="${pageContext.request.contextPath}/admin/utilisateurs">Utilisateurs</a>
+    </c:if>
     <span class="spacer"></span>
     <span class="user"><c:out value="${user.prenom} ${user.nom}"/> (<c:out value="${user.role}"/>)</span>
     <a href="${pageContext.request.contextPath}/logout">Déconnexion</a>
